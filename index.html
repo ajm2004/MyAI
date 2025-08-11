@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangChain Practice Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-color);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--accent-color);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .module-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .module-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .module-features li {
+            padding: 5px 0;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .module-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e9ecef;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .module-01 { --accent-color: #4CAF50; }
+        .module-02 { --accent-color: #2196F3; }
+        .module-03 { --accent-color: #FF9800; }
+        .module-04 { --accent-color: #9C27B0; }
+        .module-05 { --accent-color: #F44336; }
+        .module-06 { --accent-color: #00BCD4; }
+        .module-07 { --accent-color: #795548; }
+        .module-08 { --accent-color: #607D8B; }
+        .module-09 { --accent-color: #E91E63; }
+
+        .progress-section {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .module-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 LangChain Practice Hub</h1>
+            <p>Master AI Development with Hands-On LangChain Modules</p>
+        </div>
+
+        <div class="modules-grid">
+            <!-- Module 1: LLM Base Completion -->
+            <div class="module-card module-01">
+                <div class="module-header">
+                    <div class="module-icon">🤖</div>
+                    <div class="module-title">LLM Base Completion</div>
+                </div>
+                <div class="module-description">
+                    Start your AI journey with direct LLM interactions. Learn prompt engineering and basic AI communication patterns.
+                </div>
+                <ul class="module-features">
+                    <li>Direct AI model interaction</li>
+                    <li>Prompt engineering basics</li>
+                    <li>Response generation</li>
+                    <li>Temperature and creativity control</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(1)">🚀 Launch App</button>
+                    <a href="01-llm-base-completion/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 2: Prompt Templates -->
+            <div class="module-card module-02">
+                <div class="module-header">
+                    <div class="module-icon">📝</div>
+                    <div class="module-title">Prompt Templates</div>
+                </div>
+                <div class="module-description">
+                    Create reusable, structured prompts with variables. Build consistent AI interactions across different use cases.
+                </div>
+                <ul class="module-features">
+                    <li>Reusable prompt structures</li>
+                    <li>Variable substitution</li>
+                    <li>Template organization</li>
+                    <li>Dynamic prompt generation</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(2)">🚀 Launch App</button>
+                    <a href="02-prompt-templates/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 3: Chains -->
+            <div class="module-card module-03">
+                <div class="module-header">
+                    <div class="module-icon">🔗</div>
+                    <div class="module-title">Chains</div>
+                </div>
+                <div class="module-description">
+                    Build multi-step AI workflows. Chain multiple operations together for complex processing pipelines.
+                </div>
+                <ul class="module-features">
+                    <li>Sequential processing</li>
+                    <li>Multi-step workflows</li>
+                    <li>Data transformation</li>
+                    <li>Pipeline coordination</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(3)">🚀 Launch App</button>
+                    <a href="03-chains/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 4: Agents -->
+            <div class="module-card module-04">
+                <div class="module-header">
+                    <div class="module-icon">🕵️</div>
+                    <div class="module-title">Agents</div>
+                </div>
+                <div class="module-description">
+                    Create intelligent AI agents that can reason, plan, and use tools dynamically to solve complex problems.
+                </div>
+                <ul class="module-features">
+                    <li>Dynamic reasoning</li>
+                    <li>Tool selection</li>
+                    <li>Problem decomposition</li>
+                    <li>Autonomous decision making</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(4)">🚀 Launch App</button>
+                    <a href="04-agents/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 5: Tools -->
+            <div class="module-card module-05">
+                <div class="module-header">
+                    <div class="module-icon">🛠️</div>
+                    <div class="module-title">Tools</div>
+                </div>
+                <div class="module-description">
+                    Extend AI capabilities with custom tools. Enable AI to perform calculations, data processing, and external API calls.
+                </div>
+                <ul class="module-features">
+                    <li>Custom tool creation</li>
+                    <li>External API integration</li>
+                    <li>Data processing utilities</li>
+                    <li>Function calling patterns</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(5)">🚀 Launch App</button>
+                    <a href="05-tools/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 6: Memory -->
+            <div class="module-card module-06">
+                <div class="module-header">
+                    <div class="module-icon">🧠</div>
+                    <div class="module-title">Memory</div>
+                </div>
+                <div class="module-description">
+                    Give your AI persistent memory. Enable context-aware conversations that remember previous interactions.
+                </div>
+                <ul class="module-features">
+                    <li>Conversation history</li>
+                    <li>Context persistence</li>
+                    <li>Memory optimization</li>
+                    <li>Contextual responses</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(6)">🚀 Launch App</button>
+                    <a href="06-memory/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 7: Vector Store & Retriever -->
+            <div class="module-card module-07">
+                <div class="module-header">
+                    <div class="module-icon">🔍</div>
+                    <div class="module-title">Vector Store & Retriever</div>
+                </div>
+                <div class="module-description">
+                    Implement semantic search and document retrieval. Find relevant information based on meaning, not just keywords.
+                </div>
+                <ul class="module-features">
+                    <li>Semantic search</li>
+                    <li>Document embedding</li>
+                    <li>Similarity matching</li>
+                    <li>Intelligent retrieval</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(7)">🚀 Launch App</button>
+                    <a href="07-vector-store-retriever/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 8: RAG -->
+            <div class="module-card module-08">
+                <div class="module-header">
+                    <div class="module-icon">📚</div>
+                    <div class="module-title">RAG (Retrieval-Augmented Generation)</div>
+                </div>
+                <div class="module-description">
+                    Combine retrieval with generation for accurate, knowledge-grounded AI responses using your own documents.
+                </div>
+                <ul class="module-features">
+                    <li>Knowledge-grounded responses</li>
+                    <li>Document-based Q&A</li>
+                    <li>Source attribution</li>
+                    <li>Accurate information synthesis</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(8)">🚀 Launch App</button>
+                    <a href="08-rag/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+
+            <!-- Module 9: Full Sandbox -->
+            <div class="module-card module-09">
+                <div class="module-header">
+                    <div class="module-icon">🎪</div>
+                    <div class="module-title">Full Sandbox</div>
+                </div>
+                <div class="module-description">
+                    Experience the complete integration! All LangChain components working together in a comprehensive AI system.
+                </div>
+                <ul class="module-features">
+                    <li>Complete integration</li>
+                    <li>Multi-component coordination</li>
+                    <li>Advanced AI workflows</li>
+                    <li>Production-ready patterns</li>
+                </ul>
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="launchModule(9)">🚀 Launch App</button>
+                    <a href="09-full-sandbox/Explained.md" class="btn btn-secondary">📚 Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3>🎯 Your Learning Progress</h3>
+                <p>Track your journey through the LangChain ecosystem</p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p style="text-align: center; margin-top: 10px; color: #666;">
+                <span id="progressText">0 of 9 modules completed</span>
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>🚀 LangChain Practice Hub | Built for hands-on AI learning</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">
+                📖 <a href="README.md" style="color: #4CAF50;">Read the Guide</a> | 
+                ⚙️ <a href="setup.py" style="color: #4CAF50;">Setup Script</a> | 
+                🎯 <a href="QUICKSTART.md" style="color: #4CAF50;">Quick Start</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Progress tracking
+        function updateProgress() {
+            const completedModules = localStorage.getItem('completedModules') || '0';
+            const progress = (parseInt(completedModules) / 9) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `${completedModules} of 9 modules completed`;
+        }
+
+        function runModule(moduleNumber) {
+            // Mark module as accessed
+            const completed = parseInt(localStorage.getItem('completedModules') || '0');
+            if (completed < parseInt(moduleNumber)) {
+                localStorage.setItem('completedModules', moduleNumber);
+                updateProgress();
+            }
+        }
+
+        async function launchModule(moduleNumber) {
+            // Update progress
+            runModule(moduleNumber);
+            
+            // Show loading state
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '⏳ Starting...';
+            button.disabled = true;
+            
+            try {
+                // Call the backend to launch the module
+                const response = await fetch(`/launch/${moduleNumber}`, {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
+                        // Open the module in a new tab
+                        window.open(result.url, '_blank');
+                        button.innerHTML = '✅ Running';
+                        setTimeout(() => {
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                        }, 3000);
+                    } else {
+                        throw new Error(result.error || 'Failed to launch module');
+                    }
+                } else {
+                    throw new Error('Failed to communicate with server');
+                }
+            } catch (error) {
+                console.error('Launch error:', error);
+                
+                // Fallback: Show instructions
+                alert(`🚀 To run Module ${moduleNumber}:\n\n1. Open terminal in project directory\n2. Run: python launch_module.py ${moduleNumber}\n3. The module will open in your browser\n\nOr use the command: cd 0${moduleNumber}-* && python app.py`);
+                
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // Initialize progress on page load
+        updateProgress();
+
+        // Add animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to cards
+        document.querySelectorAll('.module-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.env
+
+memory
+user_profile.json
+session.txt
+job_agent.db
+

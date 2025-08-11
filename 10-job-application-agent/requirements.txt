@@ -1,0 +1,11 @@
+gradio>=4.0.0
+python-dotenv
+langchain
+langchain-google-genai
+langchain-community
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+PyPDF2
+python-docx
+reportlab

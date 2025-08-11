@@ -1,0 +1,6 @@
+.env
+
+credentials.json
+job_agent.db
+session.txt
+token.pickle
